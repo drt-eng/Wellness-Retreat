@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom & Breathe | Women's Wellness Retreat 2026</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Quicksand:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ========================================
+           CSS CUSTOM PROPERTIES
+           ======================================== */
+        :root {
+            --pink-50: #fdf2f8;
+            --pink-100: #fce7f3;
+            --pink-200: #fbcfe8;
+            --pink-300: #f9a8d4;
+            --pink-400: #f472b6;
+            --pink-500: #ec4899;
+            --pink-600: #db2777;
+            --lav-50: #faf5ff;
+            --lav-100: #f3e8ff;
+            --lav-200: #e9d5ff;
+            --lav-300: #d8b4fe;
+            --lav-400: #c084fc;
+            --lav-500: #a855f7;
+            --text-dark: #2d1b33;
+            --text-muted: #7c6c82;
+            --text-light: #a89aae;
+            --white: #ffffff;
+            --card-bg: rgba(255, 255, 255, 0.82);
+            --shadow: 0 10px 40px rgba(183, 110, 121, 0.08);
+            --radius: 20px;
+            --ease: cubic-bezier(0.4, 0, 0.2, 1);
+            --transition: all 0.4s var(--ease);
+        }
+
+        /* ========================================
+           RESET & BASE
+           ======================================== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, var(--pink-50) 0%, var(--lav-50) 40%, var(--pink-100) 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ========================================
+           FLOATING BACKGROUND CIRCLES
+           ======================================== */
+        .bg-deco {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.12;
+            animation: bgFloat 22s ease-in-out infinite;
+        }
+
+        .bg-circle:nth-child(1) {
+            width: 320px; height: 320px;
+            background: var(--pink-300);
+            top: -160px; right: -100px;
+        }
+
+        .bg-circle:nth-child(2) {
+            width: 220px; height: 220px;
+            background: var(--lav-300);
+            bottom: -110px; left: -60px;
+            animation-delay: -6s;
+        }
+
+        .bg-circle:nth-child(3) {
+            width: 160px; height: 160px;
+            background: var(--pink-200);
+            top: 45%; right: -80px;
+            animation-delay: -12s;
+        }
+
+        .bg-circle:nth-child(4) {
+            width: 260px; height: 260px;
+            background: var(--lav-200);
+            top: 25%; left: -130px;
+            animation-delay: -17s;
+        }
+
+        @keyframes bgFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            33% { transform: translateY(-18px) rotate(4deg); }
+            66% { transform: translateY(12px) rotate(-3deg); }
+        }
+
+        /* ========================================
+           FALLING PETALS
+           ======================================== */
+        .petal {
+            position: fixed;
+            border-radius: 50% 0 50% 50%;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 0;
+            animation: petalDrift linear infinite;
+        }
+
+        @keyframes petalDrift {
+            0%   { transform: translateY(-5vh) rotate(0deg) translateX(0); opacity: 0; }
+            8%   { opacity: 0.25; }
+            92%  { opacity: 0.25; }
+            100% { transform: translateY(105vh) rotate(540deg) translateX(80px); opacity: 0; }
+        }
+
+        /* ========================================
+           LAYOUT
+           ======================================== */
+        .container {
+            max-width: 660px;
+            margin: 0 auto;
+            padding: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ========================================
+           HEADER
+           ======================================== */
+        .header {
+            text-align: center;
+            padding: 36px 16px 24px;
+        }
+
+        .header-emoji { font-size: 2.8rem; display: block; margin-bottom: 8px; }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .header .tagline {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.35rem;
+            color: var(--pink-500);
+            margin-top: 2px;
+        }
+
+        .header .sub {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        /* ========================================
+           PROGRESS BAR
+           ======================================== */
+        .progress-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 0 26px;
+            flex-wrap: wrap;
+            gap: 0;
+        }
+
+        .prog-step { display: flex; align-items: center; }
+
+        .prog-dot {
+            width: 34px; height: 34px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 2.5px solid var(--pink-200);
+            display: grid; place-items: center;
+            font-size: 0.72rem;
+            color: var(--text-light);
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .prog-dot.active {
+            background: linear-gradient(135deg, var(--pink-400), var(--lav-400));
+            border-color: transparent;
+            color: white;
+            transform: scale(1.18);
+            box-shadow: 0 4px 14px rgba(236, 72, 153, 0.3);
+        }
+
+        .prog-dot.done {
+            background: var(--pink-400);
+            border-color: transparent;
+            color: white;
+        }
+
+        .prog-line {
+            width: 26px; height: 2.5px;
+            background: var(--pink-200);
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .prog-line.done {
+            background: linear-gradient(90deg, var(--pink-400), var(--lav-400));
+        }
+
+        /* ========================================
+           FORM CARD
+           ======================================== */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            box-shadow: var(--shadow);
+            padding: 38px 32px;
+            margin-bottom: 28px;
+            transition: var(--transition);
+        }
+
+        /* ========================================
+           STEPS
+           ======================================== */
+        .step {
+            display: none;
+            animation: fadeUp 0.45s var(--ease) forwards;
+        }
+
+        .step.active { display: block; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-emoji { font-size: 2.4rem; text-align: center; display: block; margin-bottom: 8px; }
+
+        .step-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.55rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 4px;
+        }
+
+        .step-sub {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-bottom: 28px;
+        }
+
+        /* ========================================
+           EVENT DETAIL GRID (Step 0)
+           ======================================== */
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 22px 0;
+        }
+
+        .detail-card {
+            background: linear-gradient(135deg, rgba(252, 231, 243, 0.65), rgba(243, 232, 255, 0.65));
+            border-radius: 14px;
+            padding: 18px 14px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .detail-card .d-icon { font-size: 1.4rem; display: block; margin-bottom: 6px; }
+        .detail-card .d-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
+        .detail-card .d-value { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 0.97rem; }
+
+        /* ========================================
+           REMINDER BOX
+           ======================================== */
+        .reminder {
+            background: linear-gradient(135deg, #fff5f7, #fdf2ff);
+            border-radius: 14px;
+            padding: 18px 22px;
+            margin: 18px 0;
+            border-left: 4px solid var(--pink-400);
+        }
+
+        .reminder h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--pink-600);
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        .reminder ul { list-style: none; }
+
+        .reminder li {
+            padding: 4px 0;
+            font-size: 0.87rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .reminder li::before {
+            content: '✓';
+            color: var(--pink-500);
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        /* ========================================
+           FORM FIELDS
+           ======================================== */
+        .fg { margin-bottom: 20px; }
+
+        .fg label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.87rem;
+            margin-bottom: 7px;
+            letter-spacing: 0.2px;
+        }
+
+        .fg label .req { color: var(--pink-500); }
+
+        .fi, .fs, .ft {
+            width: 100%;
+            padding: 13px 16px;
+            border: 2px solid rgba(233, 213, 255, 0.45);
+            border-radius: 12px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.93rem;
+            color: var(--text-dark);
+            background: rgba(255, 255, 255, 0.65);
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .fi:focus, .fs:focus, .ft:focus {
+            border-color: var(--pink-400);
+            background: var(--white);
+            box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.08);
+        }
+
+        .fi::placeholder, .ft::placeholder {
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .ft { resize: vertical; min-height: 90px; }
+
+        .fs {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23a89aae' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            cursor: pointer;
+        }
+
+        .fi.err, .fs.err, .ft.err {
+            border-color: #f87171;
+            background: rgba(254, 242, 242, 0.45);
+        }
+
+        .tip {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--pink-200), transparent);
+            margin: 24px 0;
+        }
+
+        /* ========================================
+           CHECKBOXES
+           ======================================== */
+        .cb-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px;
+        }
+
+        .cb-item { position: relative; }
+
+        .cb-item input { position: absolute; opacity: 0; pointer-events: none; }
+
+        .cb-label {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 2px solid rgba(233, 213, 255, 0.35);
+            background: rgba(255, 255, 255, 0.45);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.82rem;
+            font-weight: 500;
+            user-select: none;
+        }
+
+        .cb-label:hover {
+            border-color: var(--pink-300);
+            background: rgba(252, 231, 243, 0.45);
+        }
+
+        .cb-item input:checked + .cb-label {
+            border-color: var(--pink-400);
+            background: linear-gradient(135deg, rgba(252, 231, 243, 0.75), rgba(243, 232, 255, 0.75));
+            color: var(--pink-600);
+        }
+
+        .cb-box {
+            width: 19px; height: 19px;
+            border-radius: 5px;
+            border: 2px solid var(--pink-200);
+            display: grid; place-items: center;
+            transition: var(--transition);
+            flex-shrink: 0;
+            font-size: 0;
+            line-height: 1;
+        }
+
+        .cb-item input:checked + .cb-label .cb-box {
+            background: linear-gradient(135deg, var(--pink-400), var(--lav-400));
+            border-color: transparent;
+            color: white;
+            font-size: 0.65rem;
+        }
+
+        /* ========================================
+           RADIO PILLS
+           ======================================== */
+        .radio-group { display: flex; flex-wrap: wrap; gap: 9px; }
+        .radio-item  { position: relative; }
+        .radio-item input { position: absolute; opacity: 0; pointer-events: none; }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 11px 18px;
+            border-radius: 50px;
+            border: 2px solid rgba(233, 213, 255, 0.35);
+            background: rgba(255, 255, 255, 0.45);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.84rem;
+            font-weight: 500;
+            user-select: none;
+        }
+
+        .radio-item input:checked + .radio-label {
+            border-color: var(--pink-400);
+            background: linear-gradient(135deg, var(--pink-400), var(--lav-400));
+            color: white;
+            box-shadow: 0 4px 14px rgba(236, 72, 153, 0.22);
+        }
+
+        /* ========================================
+           STRESS SLIDER
+           ======================================== */
+        .slider-wrap { padding: 16px 0; }
+
+        .slider-display { text-align: center; margin-bottom: 18px; }
+        .slider-emoji   { font-size: 2.8rem; display: block; margin-bottom: 4px; transition: var(--transition); }
+        .slider-val     { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 700; }
+        .slider-lbl     { font-size: 0.83rem; color: var(--text-muted); display: block; margin-top: 2px; }
+
+        .stress-range {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #86efac, #fde047, #fca5a5, #f87171);
+            outline: none;
+        }
+
+        .stress-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 26px; height: 26px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid var(--pink-400);
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            transition: var(--transition);
+        }
+
+        .stress-range::-webkit-slider-thumb:hover { transform: scale(1.18); }
+
+        .stress-range::-moz-range-thumb {
+            width: 26px; height: 26px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid var(--pink-400);
+            cursor: pointer;
+        }
+
+        .slider-ends {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 7px;
+            font-size: 0.72rem;
+            color: var(--text-light);
+        }
+
+        /* ========================================
+           COLOR PICKER
+           ======================================== */
+        .color-wrap {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .color-wrap input[type="color"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 48px; height: 48px;
+            border: 3px solid var(--pink-200);
+            border-radius: 12px;
+            cursor: pointer;
+            overflow: hidden;
+            padding: 2px;
+        }
+
+        .color-wrap input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+        .color-wrap input[type="color"]::-webkit-color-swatch { border: none; border-radius: 8px; }
+
+        .color-hex { font-size: 0.88rem; color: var(--text-muted); font-weight: 500; }
+
+        /* ========================================
+           FILE UPLOAD
+           ======================================== */
+        .upload-zone {
+            border: 2.5px dashed var(--pink-200);
+            border-radius: 15px;
+            padding: 28px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: rgba(253, 242, 248, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--pink-400);
+            background: rgba(252, 231, 243, 0.35);
+        }
+
+        .upload-zone.uploaded {
+            border-color: #86efac;
+            background: rgba(220, 252, 231, 0.15);
+            border-style: solid;
+        }
+
+        .upload-zone input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .uz-icon { font-size: 2.4rem; display: block; margin-bottom: 8px; }
+        .uz-text { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 4px; }
+        .uz-hint { font-size: 0.76rem; color: var(--text-light); }
+
+        .uz-preview {
+            max-width: 180px;
+            max-height: 140px;
+            border-radius: 10px;
+            margin-top: 14px;
+            display: none;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+        }
+
+        .uz-filename {
+            font-size: 0.83rem;
+            color: var(--pink-600);
+            font-weight: 600;
+            margin-top: 8px;
+            display: none;
+        }
+
+        /* ========================================
+           PAYMENT QR
+           ======================================== */
+        .pay-qr {
+            text-align: center;
+            margin: 18px 0;
+            padding: 22px;
+            background: linear-gradient(135deg, rgba(252, 231, 243, 0.45), rgba(243, 232, 255, 0.45));
+            border-radius: 14px;
+        }
+
+        .pay-qr .qr-box {
+            width: 170px; height: 170px;
+            background: white;
+            border-radius: 14px;
+            margin: 14px auto;
+            display: grid; place-items: center;
+            border: 2px dashed var(--pink-200);
+            font-size: 0.78rem;
+            color: var(--text-light);
+            padding: 14px;
+            line-height: 1.4;
+        }
+
+        .pay-qr .qr-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        /* ========================================
+           BUTTONS
+           ======================================== */
+        .btns {
+            display: flex;
+            gap: 11px;
+            margin-top: 28px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 22px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.93rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            letter-spacing: 0.2px;
+        }
+
+        .btn-p {
+            background: linear-gradient(135deg, var(--pink-400), var(--lav-400));
+            color: white;
+            box-shadow: 0 4px 14px rgba(236, 72, 153, 0.28);
+        }
+
+        .btn-p:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(236, 72, 153, 0.35);
+        }
+
+        .btn-s {
+            background: rgba(255, 255, 255, 0.75);
+            color: var(--text-muted);
+            border: 2px solid rgba(233, 213, 255, 0.45);
+        }
+
+        .btn-s:hover {
+            border-color: var(--pink-300);
+            color: var(--pink-500);
+        }
+
+        .btn:active { transform: scale(0.97); }
+
+        .spinner {
+            width: 22px; height: 22px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ========================================
+           SUCCESS
+           ======================================== */
+        .success { text-align: center; padding: 16px 0; }
+
+        .success-icon {
+            font-size: 3.6rem;
+            display: block;
+            margin-bottom: 12px;
+            animation: popIn 0.5s var(--ease);
+        }
+
+        @keyframes popIn {
+            0%  { transform: scale(0); opacity: 0; }
+            60% { transform: scale(1.15); }
+            100%{ transform: scale(1); opacity: 1; }
+        }
+
+        .success h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            margin-bottom: 10px;
+        }
+
+        .success p {
+            color: var(--text-muted);
+            font-size: 0.93rem;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        /* ========================================
+           TOAST
+           ======================================== */
+        .toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--text-dark);
+            color: white;
+            padding: 14px 24px;
+            border-radius: 50px;
+            font-size: 0.83rem;
+            font-weight: 500;
+            z-index: 1000;
+            transition: transform 0.35s var(--ease);
+            box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+            white-space: nowrap;
+            max-width: 90vw;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ========================================
+           FOOTER
+           ======================================== */
+        .footer {
+            text-align: center;
+            padding: 18px;
+            color: var(--text-light);
+            font-size: 0.78rem;
+        }
+
+        /* ========================================
+           RESPONSIVE
+           ======================================== */
+        @media (max-width: 600px) {
+            .container { padding: 12px; }
+            .header h1 { font-size: 1.85rem; }
+            .card { padding: 26px 20px; border-radius: 16px; }
+            .details-grid { gap: 9px; }
+            .cb-grid { grid-template-columns: 1fr; }
+            .radio-group { flex-direction: column; }
+            .form-row { grid-template-columns: 1fr; }
+            .prog-line { width: 16px; }
+            .prog-dot  { width: 28px; height: 28px; font-size: 0.6rem; }
+            .btns { flex-direction: column-reverse; }
+            .step-title { font-size: 1.28rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ===== BACKGROUND ===== -->
+    <div class="bg-deco">
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ===== MAIN ===== -->
+    <div class="container">
+
+        <!-- HEADER -->
+        <header class="header">
+            <span class="header-emoji">🌸</span>
+            <h1>Bloom &amp; Breathe</h1>
+            <p class="tagline">Women's Wellness Retreat</p>
+            <p class="sub">Sanyang Wetlands · May 2, 2026 · Saturday</p>
+        </header>
+
+        <!-- PROGRESS -->
+        <div class="progress-bar" id="progressBar"></div>
+
+        <!-- CARD -->
+        <div class="card">
+            <form id="regForm" enctype="multipart/form-data">
+
+                <!-- ===================== STEP 0 : WELCOME ===================== -->
+                <div class="step active" data-step="0">
+                    <span class="step-emoji">✨</span>
+                    <h2 class="step-title">Welcome, Beautiful</h2>
+                    <p class="step-sub">A day of rest, renewal &amp; reconnection awaits you.</p>
+
+                    <div class="details-grid">
+                        <div class="detail-card">
+                            <span class="d-icon">📅</span>
+                            <div class="d-label">Date</div>
+                            <div class="d-value">May 2, 2026</div>
+                        </div>
+                        <div class="detail-card">
+                            <span class="d-icon">📍</span>
+                            <div class="d-label">Venue</div>
+                            <div class="d-value">Sanyang Wetlands</div>
+                        </div>
+                        <div class="detail-card">
+                            <span class="d-icon">🕘</span>
+                            <div class="d-label">Day</div>
+                            <div class="d-value">Saturday</div>
+                        </div>
+                        <div class="detail-card">
+                            <span class="d-icon">🎫</span>
+                            <div class="d-label">Ticket</div>
+                            <div class="d-value">¥50</div>
+                        </div>
+                    </div>
+
+                    <div class="reminder">
+                        <h4>🎒 Please Remember to Bring</h4>
+                        <ul>
+                            <li>Your own yoga mat</li>
+                            <li>Yoga pants / comfortable activewear</li>
+                            <li>A comfortable outfit for the day</li>
+                            <li>Water bottle &amp; sunscreen</li>
+                            <li>A heart ready to be refreshed 💕</li>
+                        </ul>
+                    </div>
+
+                    <div class="btns">
+                        <button type="button" class="btn btn-p" onclick="goNext()">Let's Begin 🌷</button>
+                    </div>
+                </div>
+
+                <!-- ===================== STEP 1 : PERSONAL INFO ===================== -->
+                <div class="step" data-step="1">
+                    <span class="step-emoji">👤</span>
+                    <h2 class="step-title">About You</h2>
+                    <p class="step-sub">Tell us a little about yourself</p>
+
+                    <div class="fg">
+                        <label>Full Name <span class="req">*</span></label>
+                        <input type="text" class="fi" name="full_name" placeholder="Your beautiful name" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="fg">
+                            <label>WeChat ID <span class="req">*</span></label>
+                            <input type="text" class="fi" name="wechat_id" placeholder="Your WeChat ID" required>
+                        </div>
+                        <div class="fg">
+                            <label>Phone Number</label>
+                            <input type="tel" class="fi" name="phone" placeholder="+86 ...">
+                        </div>
+                    </div>
+
+                    <div class="fg">
+                        <label>Email Address</label>
+                        <input type="email" class="fi" name="email" placeholder="your@email.com">
+                        <p class="tip">Optional – we'll mainly contact you via WeChat</p>
+                    </div>
+
+                    <div class="btns">
+                        <button type="button" class="btn btn-s" onclick="goPrev()">← Back</button>
+                        <button type="button" class="btn btn-p" onclick="goNext()">Continue →</button>
+                    </div>
+                </div>
+
+                <!-- ===================== STEP 2 : STYLE & VIBE ===================== -->
+                <div class="step" data-step="2">
+                    <span class="step-emoji">👗</span>
+                    <h2 class="step-title">Your Style &amp; Vibe</h2>
+                    <p class="step-sub">Help us set the perfect mood for you</p>
+
+                    <div class="fg">
+                        <label>Preferred Zumba Music Type <span class="req">*</span></label>
+                        <select class="fs" name="zumba_music" required>
+                            <option value="" disabled selected>Choose your vibe ♪</option>
+                            <option value="Latin">💃 Latin (Reggaeton, Salsa)</option>
+                            <option value="Afrobeats">🌍 Afrobeats</option>
+                            <option value="Pop">🎤 Pop Hits</option>
+                            <option value="Bollywood">🪷 Bollywood</option>
+                            <option value="Hip-Hop / R&B">🔥 Hip-Hop / R&B</option>
+                            <option value="Dancehall">🇯🇲 Dancehall</option>
+                            <option value="Amapiano">🎵 Amapiano</option>
+                            <option value="Mix of Everything">🎶 Mix of Everything</option>
+                        </select>
+                    </div>
+
+                    <div class="fg">
+                        <label>Colour of Your Yoga Pants</label>
+                        <div class="color-wrap">
+                            <input type="color" name="yoga_pants_color" value="#2d2d2d" id="colPick">
+                            <span class="color-hex" id="colHex">#2d2d2d</span>
+                        </div>
+                        <p class="tip">Pick the closest colour to what you'll be wearing</p>
+                    </div>
+
+                    <div class="fg">
+                        <label>What Do You Plan to Wear?</label>
+                        <textarea class="ft" name="outfit_plan" placeholder="e.g. Black yoga pants with a pink sports bra and white sneakers 👟" rows="3"></textarea>
+                    </div>
+
+                    <div class="reminder">
+                        <h4>💡 Style Tip</h4>
+                        <ul>
+                            <li>Wear comfortable, breathable clothing</li>
+                            <li>Layers are great for morning-to-afternoon</li>
+                            <li>Don't forget your yoga mat!</li>
+                        </ul>
+                    </div>
+
+                    <div class="btns">
+                        <button type="button" class="btn btn-s" onclick="goPrev()">← Back</button>
+                        <button type="button" class="btn btn-p" onclick="goNext()">Continue →</button>
+                    </div>
+                </div>
+
+                <!-- ===================== STEP 3 : WELLNESS ===================== -->
+                <div class="step" data-step="3">
+                    <span class="step-emoji">🧘‍♀️</span>
+                    <h2 class="step-title">Wellness Check-In</h2>
+                    <p class="step-sub">Let's understand where you are right now</p>
+
+                    <div class="fg">
+                        <label>How Would You Rate Your Current Stress Level?</label>
+                        <div class="slider-wrap">
+                            <div class="slider-display">
+                                <span class="slider-emoji" id="sEmoji">😊</span>
+                                <span class="slider-val" id="sVal">3</span>
+                                <span class="slider-lbl" id="sLbl">Mild stress</span>
+                            </div>
+                            <input type="range" class="stress-range" name="stress_level" min="1" max="10" value="3" id="sRange">
+                            <div class="slider-ends">
+                                <span>1 – Zen 🧘</span>
+                                <span>10 – Very stressed 😰</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="fg">
+                        <label>What Do You Hope to Gain?</label>
+                        <div class="cb-grid">
+                            <div class="cb-item">
+                                <input type="checkbox" id="g1" name="goals" value="Relaxation">
+                                <label class="cb-label" for="g1"><span class="cb-box">✓</span>🌿 Relaxation</label>
+                            </div>
+                            <div class="cb-item">
+                                <input type="checkbox" id="g2" name="goals" value="Stress Relief">
+                                <label class="cb-label" for="g2"><span class="cb-box">✓</span>😮‍💨 Stress Relief</label>
+                            </div>
+                            <div class="cb-item">
+                                <input type="checkbox" id="g3" name="goals" value="Physical Fitness">
+                                <label class="cb-label" for="g3"><span class="cb-box">✓</span>💪 Physical Fitness</label>
+                            </div>
+                            <div class="cb-item">
+                                <input type="checkbox" id="g4" name="goals" value="Mental Clarity">
+                                <label class="cb-label" for="g4"><span class="cb-box">✓</span>🧠 Mental Clarity</label>
+                            </div>
+                            <div class="cb-item">
+                                <input type="checkbox" id="g5" name="goals" value="Networking">
+                                <label class="cb-label" for="g5"><span class="cb-box">✓</span>🤝 Networking</label>
+                            </div>
+                            <div class="cb-item">
+                                <input type="checkbox" id="g6" name="goals" value="Spiritual Growth">
+                                <label class="cb-label" for="g6"><span class="cb-box">✓</span>✨ Spiritual Growth</label>
+                            </div>
+                            <div class="cb-item">
+                                <input type="checkbox" id="g7" name="goals" value="Fun & Joy">
+                                <label class="cb-label" for="g7"><span class="cb-box">✓</span>🎉 Fun &amp; Joy</label>
+                            </div>
+                            <div class="cb-item">
+                                <input type="checkbox" id="g8" name="goals" value="Self-Care Reset">
+                                <label class="cb-label" for="g8"><span class="cb-box">✓</span>🫶 Self-Care Reset</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="btns">
+                        <button type="button" class="btn btn-s" onclick="goPrev()">← Back</button>
+                        <button type="button" class="btn btn-p" onclick="goNext()">Continue →</button>
+                    </div>
+                </div>
+
+                <!-- ===================== STEP 4 : ACTIVITIES & DIET ===================== -->
+                <div class="step" data-step="4">
+                    <span class="step-emoji">🎯</span>
+                    <h2 class="step-title">Activities &amp; Dietary Needs</h2>
+                    <p class="step-sub">Help us curate the best experience for you</p>
+
+                    <div class="fg">
+                        <label>Which Activities Interest You?</label>
+                        <div class="cb-grid">
+                            <div class="cb-item">
+                                <input type="checkbox" id="a1" name="activities" value="Yoga">
+                                <label class="cb-label" for="a1"><span class="cb-box">✓</span>🧘 Yoga</label>
+                            </div>
+                            <div class="cb-item">
+                                <input type="checkbox" id="a2" name="activities" value="Meditation">
+                                <label class="cb-label" for="a2"><span class="cb-box">✓</span>🕯️ Meditation</label>
+                            </div>
+                            <div class="cb-item">
+                                <input type="checkbox" id="a3" name="activities" value="Pilates">
+                                <label class="cb-label" for="a3"><span class="cb-box">✓</span>🏋️‍♀️ Pilates</label>
+                            </div>
+                            <div class="cb-item">
+                                <input type="checkbox" id="a4" name="activities" value="Zumba / Dance">
+                                <label class="cb-label" for="a4"><span class="cb-box">✓</span>💃 Zumba / Dance</label>
+                            </div>
+                            <div class="cb-item">
+                                <input type="checkbox" id="a5" name="activities" value="Journaling">
+                                <label class="cb-label" for="a5"><span class="cb-box">✓</span>📝 Journaling</label>
+                            </div>
+                            <div class="cb-item">
+                                <input type="checkbox" id="a6" name="activities" value="Nature Walks">
+                                <label class="cb-label" for="a6"><span class="cb-box">✓</span>🌳 Nature Walks</label>
+                            </div>
+                            <div class="cb-item">
+                                <input type="checkbox" id="a7" name="activities" value="Sound Healing">
+                                <label class="cb-label" for="a7"><span class="cb-box">✓</span>🔔 Sound Healing</label>
+                            </div>
+                            <div class="cb-item">
+                                <input type="checkbox" id="a8" name="activities" value="Group Discussion">
+                                <label class="cb-label" for="a8"><span class="cb-box">✓</span>💬 Group Chat</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="fg">
+                        <label>Dietary Preferences</label>
+                        <div class="cb-grid">
+                            <div class="cb-item">
+                                <input type="checkbox" id="d1" name="dietary" value="No Restrictions">
+                                <label class="cb-label" for="d1"><span class="cb-box">✓</span>🍽️ No Restrictions</label>
+                            </div>
+                            <div class="cb-item">
+                                <input type="checkbox" id="d2" name="dietary" value="Vegetarian">
+                                <label class="cb-label" for="d2"><span class="cb-box">✓</span>🥬 Vegetarian</label>
+                            </div>
+                            <div class="cb-item">
+                                <input type="checkbox" id="d3" name="dietary" value="Vegan">
+                                <label class="cb-label" for="d3"><span class="cb-box">✓</span>🌱 Vegan</label>
+                            </div>
+                            <div class="cb-item">
+                                <input type="checkbox" id="d4" name="dietary" value="Halal">
+                                <label class="cb-label" for="d4"><span class="cb-box">✓</span>🍖 Halal</label>
+                            </div>
+                            <div class="cb-item">
+                                <input type="checkbox" id="d5" name="dietary" value="Gluten-Free">
+                                <label class="cb-label" for="d5"><span class="cb-box">✓</span>🌾 Gluten-Free</label>
+                            </div>
+                            <div class="cb-item">
+                                <input type="checkbox" id="d6" name="dietary" value="Kosher">
+                                <label class="cb-label" for="d6"><span class="cb-box">✓</span>✡️ Kosher</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fg">
+                        <label>Food Allergies or Special Dietary Notes</label>
+                        <textarea class="ft" name="allergies" placeholder="Please list any allergies or specific dietary needs..." rows="3"></textarea>
+                    </div>
+
+                    <div class="btns">
+                        <button type="button" class="btn btn-s" onclick="goPrev()">← Back</button>
+                        <button type="button" class="btn btn-p" onclick="goNext()">Continue →</button>
+                    </div>
+                </div>
+
+                <!-- ===================== STEP 5 : PAYMENT ===================== -->
+                <div class="step" data-step="5">
+                    <span class="step-emoji">💳</span>
+                    <h2 class="step-title">Payment</h2>
+                    <p class="step-sub">Secure your spot — ¥50 per ticket</p>
+
+                    <div class="fg">
+                        <label>Payment Method <span class="req">*</span></label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="pw" name="payment_method" value="WeChat Pay" required>
+                                <label class="radio-label" for="pw">💚 WeChat Pay</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="pa" name="payment_method" value="Alipay">
+                                <label class="radio-label" for="pa">💙 Alipay</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pay-qr">
+                        <p style="font-weight:600;margin-bottom:4px;">Scan to Pay ¥50</p>
+                        <p style="font-size:0.82rem;color:var(--text-muted);">Use WeChat Pay or Alipay to scan below</p>
+                        <div class="qr-box">
+                            <!--
+                              ╔══════════════════════════════════════════╗
+                              ║  ORGANIZER — REPLACE THE TEXT BELOW     ║
+                              ║  WITH YOUR ACTUAL QR CODE IMAGE:        ║
+                              ║                                         ║
+                              ║  <img src="your-qr.png" alt="QR">      ║
+                              ╚══════════════════════════════════════════╝
+                            -->
+                            📱 QR Code<br><small>Replace with your payment QR image</small>
+                        </div>
+                        <p style="font-size:0.78rem;color:var(--text-light);margin-top:10px;">Amount: <strong>¥50.00</strong></p>
+                    </div>
+
+                    <div class="fg">
+                        <label>Upload Payment Screenshot <span class="req">*</span></label>
+                        <div class="upload-zone" id="uploadZone">
+                            <span class="uz-icon">📸</span>
+                            <p class="uz-text">Tap or drag to upload your screenshot</p>
+                            <p class="uz-hint">JPG, PNG or WEBP — max 5 MB</p>
+                            <input type="file" name="payment_screenshot" accept="image/*" id="fileIn" required>
+                            <img class="uz-preview" id="filePrev" alt="Preview">
+                            <p class="uz-filename" id="fileName"></p>
+                        </div>
+                    </div>
+
+                    <div class="fg">
+                        <label>Transaction Reference / Note</label>
+                        <input type="text" class="fi" name="transaction_ref" placeholder="Optional: paste your transaction ID">
+                    </div>
+
+                    <div class="btns">
+                        <button type="button" class="btn btn-s" onclick="goPrev()">← Back</button>
+                        <button type="button" class="btn btn-p" id="subBtn" onclick="submitForm()">
+                            <span id="subTxt">Submit Registration 🌸</span>
+                            <div class="spinner" id="subSpin"></div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ===================== STEP 6 : SUCCESS ===================== -->
+                <div class="step" data-step="6">
+                    <div class="success">
+                        <span class="success-icon">🌸</span>
+                        <h2>You're All Set, Queen!</h2>
+                        <p>
+                            Your registration for <strong>Bloom &amp; Breathe</strong> has been received! 🎉<br><br>
+                            We'll confirm your spot via WeChat within 24–48 hours.<br>
+                            Start getting excited! ✨
+                        </p>
+
+                        <div class="reminder" style="text-align:left;">
+                            <h4>📋 Quick Recap</h4>
+                            <ul>
+                                <li>📅 May 2, 2026 (Saturday)</li>
+                                <li>📍 Sanyang Wetlands</li>
+                                <li>🧘 Bring your yoga mat</li>
+                                <li>👖 Wear yoga pants &amp; comfy outfit</li>
+                                <li>💧 Bring water &amp; sunscreen</li>
+                                <li>💕 Bring your beautiful self!</li>
+                            </ul>
+                        </div>
+
+                        <div class="btns" style="justify-content:center;margin-top:28px;">
+                            <button type="button" class="btn btn-p" onclick="location.reload()" style="max-width:280px;">
+                                Register Another Person 🌷
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hidden FormSubmit config -->
+                <input type="hidden" name="_subject" value="🌸 New Wellness Retreat Registration!">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_captcha" value="false">
+            </form>
+        </div>
+
+        <footer class="footer">
+            Made with 💕 for Bloom &amp; Breathe 2026<br>
+            <span style="margin-top:4px;display:inline-block;">Questions? Reach us on WeChat</span>
+        </footer>
+    </div>
+
+    <!-- ===================================================================
+         JAVASCRIPT
+         =================================================================== -->
+    <script>
+    /* ╔══════════════════════════════════════════════════════╗
+       ║  ⚙️  CONFIGURATION — CHANGE THESE VALUES            ║
+       ╚══════════════════════════════════════════════════════╝ */
+
+    // Replace with YOUR email address.
+    // On first submission FormSubmit will send you a confirmation email —
+    // click the link in it once, and every future submission arrives in your inbox.
+    const FORM_EMAIL = 'YOUR_EMAIL@example.com';
+
+    /* ═══════════════════════════════════════════════════════ */
+
+    let cur = 0;
+    const TOTAL = 7; // steps 0-6
+    const ICONS = ['🏠','👤','👗','🧘','🎯','💳','✅'];
+
+    document.addEventListener('DOMContentLoaded', () => {
+        drawProgress();
+        initSlider();
+        initUpload();
+        initColor();
+        spawnPetals();
+    });
+
+    // ── Progress ──────────────────────────────────────────
+    function drawProgress() {
+        const bar = document.getElementById('progressBar');
+        let h = '';
+        for (let i = 0; i < TOTAL; i++) {
+            const cls = i < cur ? 'done' : i === cur ? 'active' : '';
+            h += `<div class="prog-step"><div class="prog-dot ${cls}">${ICONS[i]}</div>`;
+            if (i < TOTAL - 1) h += `<div class="prog-line ${i < cur ? 'done' : ''}"></div>`;
+            h += `</div>`;
+        }
+        bar.innerHTML = h;
+    }
+
+    // ── Navigation ────────────────────────────────────────
+    function goNext() {
+        if (!validate(cur)) return;
+        swap(cur, cur + 1);
+    }
+
+    function goPrev() { swap(cur, cur - 1); }
+
+    function swap(from, to) {
+        const steps = document.querySelectorAll('.step');
+        steps[from].classList.remove('active');
+        cur = to;
+        steps[cur].classList.add('active');
+        drawProgress();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ── Validation ────────────────────────────────────────
+    function validate(step) {
+        const el = document.querySelectorAll('.step')[step];
+        let ok = true;
+
+        el.querySelectorAll('[required]').forEach(inp => {
+            if (!inp.value || !inp.value.trim()) {
+                inp.classList.add('err');
+                ok = false;
+                inp.addEventListener('input', () => inp.classList.remove('err'), { once: true });
+                inp.addEventListener('change', () => inp.classList.remove('err'), { once: true });
+            } else {
+                inp.classList.remove('err');
+            }
+        });
+
+        if (step === 5) {
+            if (!el.querySelector('input[name="payment_method"]:checked')) {
+                toast('Please select a payment method 💳');
+                ok = false;
+            }
+            const f = document.getElementById('fileIn');
+            if (!f.files || !f.files.length) {
+                toast('Please upload your payment screenshot 📸');
+                ok = false;
+            }
+        }
+
+        if (!ok && step !== 5) toast('Please fill in all required fields ✨');
+        return ok;
+    }
+
+    // ── Submit ────────────────────────────────────────────
+    async function submitForm() {
+        if (!validate(cur)) return;
+
+        const btn  = document.getElementById('subBtn');
+        const txt  = document.getElementById('subTxt');
+        const spin = document.getElementById('subSpin');
+
+        btn.disabled = true;
+        txt.style.display = 'none';
+        spin.style.display = 'block';
+
+        const fd = new FormData(document.getElementById('regForm'));
+
+        // Merge checkbox groups into comma-separated strings
+        ['goals','activities','dietary'].forEach(name => {
+            const vals = [];
+            document.querySelectorAll(`input[name="${name}"]:checked`).forEach(c => vals.push(c.value));
+            fd.delete(name);
+            fd.append(name, vals.join(', ') || 'None selected');
+        });
+
+        try {
+            const res = await fetch(`https://formsubmit.co/ajax/${FORM_EMAIL}`, {
+                method: 'POST',
+                body: fd
+            });
+
+            if (res.ok) {
+                swap(cur, 6);
+            } else {
+                throw new Error('fail');
+            }
+        } catch (e) {
+            toast('Something went wrong — please try again 🙏');
+            btn.disabled = false;
+            txt.style.display = 'inline';
+            spin.style.display = 'none';
+        }
+    }
+
+    // ── Stress Slider ─────────────────────────────────────
+    function initSlider() {
+        const r = document.getElementById('sRange');
+        const emojis = { 1:'😌',2:'😊',3:'🙂',4:'😐',5:'😕',6:'😟',7:'😣',8:'😫',9:'😰',10:'🤯' };
+        const labels = { 1:'Totally zen',2:'Pretty relaxed',3:'Mild stress',4:'Some tension',5:'Moderate stress',6:'Quite stressed',7:'High stress',8:'Very stressed',9:'Overwhelmed',10:'Maximum stress!' };
+        r.addEventListener('input', () => {
+            const v = +r.value;
+            document.getElementById('sEmoji').textContent = emojis[v];
+            document.getElementById('sVal').textContent   = v;
+            document.getElementById('sLbl').textContent    = labels[v];
+        });
+    }
+
+    // ── File Upload ───────────────────────────────────────
+    function initUpload() {
+        const inp  = document.getElementById('fileIn');
+        const prev = document.getElementById('filePrev');
+        const name = document.getElementById('fileName');
+        const zone = document.getElementById('uploadZone');
+
+        inp.addEventListener('change', () => {
+            const file = inp.files[0];
+            if (!file) return;
+            if (file.size > 5 * 1024 * 1024) {
+                toast('File too large — max 5 MB 📁');
+                inp.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = e => { prev.src = e.target.result; prev.style.display = 'inline-block'; };
+            reader.readAsDataURL(file);
+            name.textContent = '✅ ' + file.name;
+            name.style.display = 'block';
+            zone.classList.add('uploaded');
+            zone.querySelector('.uz-icon').textContent = '✅';
+            zone.querySelector('.uz-text').textContent = 'Screenshot uploaded!';
+        });
+    }
+
+    // ── Color Picker ──────────────────────────────────────
+    function initColor() {
+        const p = document.getElementById('colPick');
+        const h = document.getElementById('colHex');
+        p.addEventListener('input', () => { h.textContent = p.value; h.style.color = p.value; });
+    }
+
+    // ── Petals ────────────────────────────────────────────
+    function spawnPetals() {
+        const cols = ['#fce7f3','#f9a8d4','#e9d5ff','#d8b4fe','#fbcfe8'];
+        for (let i = 0; i < 14; i++) {
+            const p = document.createElement('div');
+            p.className = 'petal';
+            const s = 7 + Math.random() * 11;
+            Object.assign(p.style, {
+                left: Math.random() * 100 + 'vw',
+                width: s + 'px',
+                height: s + 'px',
+                background: cols[Math.floor(Math.random() * cols.length)],
+                animationDuration: (16 + Math.random() * 18) + 's',
+                animationDelay: (Math.random() * 22) + 's',
+                opacity: 0
+            });
+            document.body.appendChild(p);
+        }
+    }
+
+    // ── Toast ─────────────────────────────────────────────
+    function toast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 3200);
+    }
+    </script>
+</body>
+</html>
